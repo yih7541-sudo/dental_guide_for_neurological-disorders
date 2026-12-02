@@ -19,6 +19,7 @@ button{font:inherit;color:inherit}
 header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 16px 10px;
   display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
 header.top h1{font-size:20px;margin:0;flex:1}
+.top .ic{width:36px;height:36px;flex:0 0 36px}
 .back{border:0;background:var(--card);border-radius:12px;width:44px;height:44px;font-size:22px;
   box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .hero{padding:22px 4px 8px}
@@ -68,6 +69,9 @@ input,select,textarea{width:100%;font:inherit;font-size:17px;padding:12px;border
 .why{display:inline-block;margin-top:4px;font-size:14px;background:#f3efe7;border-radius:8px;padding:2px 8px;color:#6b5f4b}
 .fig{background:var(--card);border-radius:18px;padding:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);margin-top:12px}
 .fig svg{width:100%;height:auto;display:block}
+.pg{display:grid;gap:10px}.pn svg{width:100%;max-width:300px;margin:0 auto;height:auto;display:block;border-radius:14px}
+.pl{text-align:center;font-weight:700;font-size:16px;margin-top:6px;line-height:1.4}.pl small{display:block;color:#c0392b;font-size:15px}
+.st{margin:10px 0 0;padding-left:24px;font-size:17px}.st li{padding:3px 0}
 .fig .cap{font-size:15px;color:var(--sub);text-align:center;margin-top:4px}
 .sc{background:var(--card);border-radius:18px;margin-top:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);overflow:hidden}
 .sc button{width:100%;border:0;background:none;text-align:left;padding:16px;font-size:18px;font-weight:700;display:flex;gap:10px;align-items:flex-start}
@@ -123,33 +127,33 @@ ${[0,1,2,3].map(i=>`<rect x="${8+i*158}" y="8" width="150" height="184" rx="18" 
 <circle cx="${30+i*158}" cy="30" r="15" fill="${i===2?'#c0392b':'#f4b740'}"/><text x="${30+i*158}" y="36" text-anchor="middle" style="font:800 17px sans-serif;fill:#fff">${i+1}</text>`).join('')}
 <!-- 1 치우기 -->
 <rect x="40" y="70" width="40" height="34" rx="6" fill="#bbb"/><path d="M90 88h40" stroke="#f4b740" stroke-width="6" stroke-linecap="round"/><path d="M120 76l12 12-12 12" stroke="#f4b740" stroke-width="6" fill="none" stroke-linecap="round"/>
-<text x="83" y="150" text-anchor="middle" class="t">주변 물건</text><text x="83" y="174" text-anchor="middle" class="t">치우기</text>
+
 <!-- 2 머리 받치기 -->
 <ellipse cx="241" cy="104" rx="50" ry="12" fill="#f4b740" opacity=".55"/><circle cx="241" cy="84" r="20" fill="#f1c9a5"/>
-<text x="241" y="150" text-anchor="middle" class="t">머리 밑에</text><text x="241" y="174" text-anchor="middle" class="t">부드러운 것</text>
+
 <!-- 3 입에 넣지 않기 -->
 <circle cx="399" cy="88" r="26" fill="#f1c9a5"/><ellipse cx="399" cy="98" rx="9" ry="5" fill="#8a4a3c"/><circle cx="399" cy="88" r="36" fill="none" stroke="#c0392b" stroke-width="6"/><path d="M373 62l52 52" stroke="#c0392b" stroke-width="6"/>
-<text x="399" y="150" text-anchor="middle" class="t">입에 아무것도</text><text x="399" y="174" text-anchor="middle" class="t">넣지 않기</text>
+
 <!-- 4 시간 재기 -->
 <circle cx="557" cy="88" r="30" fill="#fff" stroke="#f4b740" stroke-width="6"/><path d="M557 88V70M557 88l12 8" stroke="#1f2a33" stroke-width="4" stroke-linecap="round"/>
-<text x="557" y="150" text-anchor="middle" class="t">시간 재기</text><text x="557" y="174" text-anchor="middle" class="s">5분 넘으면 119</text>
+
 </svg>`,
 strokeMirror:`<svg viewBox="0 0 640 260" role="img" aria-label="마비된 쪽 볼 안쪽에 음식물이 끼는 모습과 거울로 확인하기">
 <style>.t{font:700 18px sans-serif;fill:#1f2a33}.s{font:15px sans-serif;fill:#5b6670}</style>
 <rect x="8" y="8" width="300" height="244" rx="18" fill="#fdeceb"/>
 <ellipse cx="158" cy="110" rx="78" ry="88" fill="#f1c9a5"/>
-<rect x="80" y="22" width="78" height="176" fill="#9aa3ab" opacity=".22"/>
-<text x="118" y="44" text-anchor="middle" class="s">감각이 둔한 쪽</text>
+<rect x="80" y="22" width="78" height="176" fill="#9aa3ab" opacity=".22"/><text x="119" y="196" text-anchor="middle" style="font:700 20px sans-serif;fill:#5b6670">둔한 쪽</text>
+
 <circle cx="130" cy="88" r="7" fill="#1f2a33"/><circle cx="188" cy="86" r="7" fill="#1f2a33"/>
 <path d="M126 146q32 8 64-6" stroke="#8a4a3c" stroke-width="6" fill="none" stroke-linecap="round"/>
 <circle cx="108" cy="138" r="9" fill="#e0a43a"/><circle cx="100" cy="152" r="6" fill="#e0a43a"/><circle cx="114" cy="154" r="5" fill="#e0a43a"/>
-<path d="M66 172l30-14" stroke="#c0392b" stroke-width="3"/><text x="18" y="232" class="t">음식이 끼어도 잘 모를 수 있어요</text>
+<path d="M66 172l30-14" stroke="#c0392b" stroke-width="3"/>
 <rect x="332" y="8" width="300" height="244" rx="18" fill="#e3f3ea"/>
 <rect x="420" y="30" width="120" height="150" rx="60" fill="#cfe8f5" stroke="#7fa7bf" stroke-width="6"/>
 <rect x="472" y="180" width="16" height="30" fill="#7fa7bf"/>
 <ellipse cx="480" cy="104" rx="38" ry="46" fill="#f1c9a5"/><path d="M462 124q18 10 36 0" stroke="#8a4a3c" stroke-width="5" fill="none" stroke-linecap="round"/>
 <path d="M556 66l10-10M566 90h14M556 116l10 10" stroke="#2f8f5b" stroke-width="4" stroke-linecap="round"/>
-<text x="346" y="232" class="t">밥 먹고 거울로 한 번 더 확인!</text>
+
 </svg>`,
 chair:`<svg viewBox="0 0 640 240" role="img" aria-label="완전히 눕는 자세보다 의자를 세운 자세가 편해요">
 <style>.t{font:700 19px sans-serif;fill:#1f2a33}</style>
@@ -157,13 +161,13 @@ chair:`<svg viewBox="0 0 640 240" role="img" aria-label="완전히 눕는 자세
 <rect x="40" y="120" width="230" height="22" rx="10" fill="#9aa3ab"/><rect x="150" y="142" width="14" height="40" fill="#9aa3ab"/>
 <circle cx="66" cy="104" r="16" fill="#f1c9a5"/><rect x="82" y="96" width="150" height="22" rx="10" fill="#4c7cc0"/>
 <circle cx="270" cy="50" r="28" fill="#fdeceb"/><path d="M256 36l28 28M284 36l-28 28" stroke="#c0392b" stroke-width="6" stroke-linecap="round"/>
-<text x="158" y="214" text-anchor="middle" class="t">완전히 누우면 불편해요</text>
+
 <rect x="332" y="8" width="300" height="224" rx="18" fill="#e6eefa"/>
 <path d="M392 70l40 70h120" stroke="#9aa3ab" stroke-width="22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="470" y="150" width="14" height="34" fill="#9aa3ab"/>
 <circle cx="398" cy="52" r="16" fill="#f1c9a5"/><path d="M406 72l32 58h100" stroke="#4c7cc0" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="596" cy="50" r="28" fill="#e3f3ea"/><path d="M582 50l10 10 18-20" stroke="#2f8f5b" stroke-width="6" fill="none" stroke-linecap="round"/>
-<text x="482" y="214" text-anchor="middle" class="t">세워서 치료해 주세요</text>
+
 </svg>`,
 brushHelp:`<svg viewBox="0 0 640 250" role="img" aria-label="보호자가 아이 뒤에서 머리를 받치고 양치해 주는 자세">
 <style>.t{font:700 18px sans-serif;fill:#1f2a33}.s{font:15px sans-serif;fill:#5b6670}</style>
@@ -174,25 +178,36 @@ brushHelp:`<svg viewBox="0 0 640 250" role="img" aria-label="보호자가 아이
 <path d="M162 88q-14 14-24 14" stroke="#3a9a63" stroke-width="12" fill="none" stroke-linecap="round"/>
 <path d="M190 100q-20 20-44 16" stroke="#3a9a63" stroke-width="10" fill="none" stroke-linecap="round"/>
 <rect x="112" y="112" width="34" height="5" rx="2" fill="#4c7cc0" transform="rotate(-10 128 114)"/>
-<text x="268" y="62" class="t">① 아이 뒤에 서거나 앉아요</text>
-<text x="268" y="100" class="t">② 한 팔로 머리를 감싸 받쳐요</text>
-<text x="268" y="138" class="t">③ 치약은 콩알만큼, 고개 살짝 숙여요</text>
-<text x="268" y="176" class="t">④ 바깥 → 안쪽 → 씹는 면 순서로</text>
-<text x="268" y="214" class="s">갑자기 움직여도 머리가 흔들리지 않아 안전해요</text>
+
+
+
+
+
 </svg>`,
 gum:`<svg viewBox="0 0 640 210" role="img" aria-label="건강한 잇몸과 부은 잇몸 비교">
 <style>.t{font:700 18px sans-serif;fill:#1f2a33}</style>
 <rect x="8" y="8" width="300" height="194" rx="18" fill="#e3f3ea"/>
 ${[0,1,2,3].map(i=>`<rect x="${52+i*54}" y="74" width="44" height="66" rx="12" fill="#fff" stroke="#ddd"/>`).join('')}
 <path d="M40 82${[0,1,2,3].map(i=>` q${i?27:12} -22 ${i?27:12} 0 q27 22 27 0`).join('')} V50 H40z" fill="#f2a0a0"/>
-<text x="158" y="182" text-anchor="middle" class="t">건강한 잇몸</text>
+
 <rect x="332" y="8" width="300" height="194" rx="18" fill="#fdf0d5"/>
 ${[0,1,2,3].map(i=>`<rect x="${376+i*54}" y="74" width="44" height="66" rx="12" fill="#fff" stroke="#ddd"/>`).join('')}
 <path d="M364 120${[0,1,2,3].map(i=>` q${i?27:12} -16 ${i?27:12} 0 q27 16 27 0`).join('')} V50 H364z" fill="#e06d63"/>
-<text x="482" y="182" text-anchor="middle" class="t">약 때문에 부은 잇몸</text>
+
 </svg>`
 };
 
+const PANELS={
+seizureAid:{cols:2,p:[["8 8 150 124","주변 물건 치우기"],["166 8 150 124","머리 밑에 부드러운 것 받치기"],["324 8 150 124","입에 아무것도 넣지 않기"],["482 8 150 124","시간 재기","5분 넘으면 119"]]},
+strokeMirror:{cols:2,p:[["8 8 300 200","음식이 끼어도 잘 모를 수 있어요"],["332 8 300 210","밥 먹고 거울로 한 번 더 확인!"]]},
+chair:{cols:2,p:[["8 8 300 190","완전히 누우면 불편해요","✗"],["332 8 300 190","의자를 세워 주세요","✓"]]},
+gum:{cols:2,p:[["8 8 300 150","건강한 잇몸"],["332 8 300 150","약 때문에 부은 잇몸"]]},
+brushHelp:{cols:1,p:[["60 24 200 196",""]],steps:["아이 뒤에 서거나 앉아요","한 팔로 머리를 감싸 받쳐요","치약은 콩알만큼, 고개를 살짝 숙여요","바깥 → 안쪽 → 씹는 면 순서로 닦아요"]}
+};
+function svgInner(id){const m=FIG[id].match(/<svg[^>]*>([\s\S]*)<\/svg>/);return m[1]}
+function figHTML(id,cap){const P=PANELS[id],inner=svgInner(id);
+ return `<div class="fig"><div class="pg" style="grid-template-columns:repeat(${P.cols},1fr)">${P.p.map(x=>`<div class="pn"><svg viewBox="${x[0]}">${inner}</svg>${x[1]?`<div class="pl">${x[2]==='✓'?'<span style="color:#2f8f5b">✓</span> ':x[2]==='✗'?'<span style="color:#c0392b">✗</span> ':''}${x[1]}${x[2]&&x[2].length>1?`<small>${x[2]}</small>`:''}</div>`:''}</div>`).join('')}</div>
+ ${P.steps?`<ol class="st">${P.steps.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}${cap?`<div class="cap">${cap}</div>`:''}</div>`}
 /* ---------- 내용 ---------- */
 const D={
 epilepsy:{
@@ -232,7 +247,7 @@ epilepsy:{
  ],
  fig:['gum','왼쪽처럼 유지하려면 양치가 가장 중요해요'],
  scen:[
-  {q:'집에서 가족이 발작을 해요 (보호자분께)',urgent:true,a:`${FIG.seizureAid}<ol><li>주변의 딱딱하고 위험한 물건을 치워요.</li><li>머리 밑에 옷이나 쿠션을 받쳐요.</li><li>입에 손가락·수건 등 <b>아무것도 넣지 않아요.</b></li><li>고개를 옆으로 돌려 침이 흘러나오게 해요.</li><li>시간을 재요.</li></ol><span class="call">📞 5분 넘게 계속되거나, 깨어나지 못한 채 다시 발작하면 119</span>`},
+  {q:'집에서 가족이 발작을 해요 (보호자분께)',urgent:true,a:`${figHTML('seizureAid','')}<ol><li>주변의 딱딱하고 위험한 물건을 치워요.</li><li>머리 밑에 옷이나 쿠션을 받쳐요.</li><li>입에 손가락·수건 등 <b>아무것도 넣지 않아요.</b></li><li>고개를 옆으로 돌려 침이 흘러나오게 해요.</li><li>시간을 재요.</li></ol><span class="call">📞 5분 넘게 계속되거나, 깨어나지 못한 채 다시 발작하면 119</span>`},
   {q:'오늘 아침 약을 깜빡했어요',a:'약을 거르면 발작이 생기기 쉬워요. 치과에 미리 전화해서 오늘 치료를 받아도 될지, 예약을 미룰지 상의해 주세요.'},
   {q:'요즘 발작이 잦아졌어요',a:'급하지 않은 치과 치료는 발작이 다시 안정될 때까지 미루는 게 좋아요. 먼저 신경과 담당 의사와 상의하고, 치과에도 꼭 알려 주세요.'},
   {q:'잇몸이 부어서 이를 덮을 정도예요',a:'약 때문에 잇몸이 붓는 경우가 있어요. 꼼꼼한 양치로 많이 좋아지고, 심하면 치과에서 잇몸을 정리할 수 있어요. 약을 바꾸는 건 꼭 담당 의사와 상의하세요.'}
@@ -436,7 +451,7 @@ function nextBtn(k,tab){
   return `<button class="btn ghost" onclick="location.replace('#${k}/${TABS[i+1][0]}')">다음: ${TABS[i+1][1]} →</button>`;
 }
 function tips(arr){return arr.map(t=>`<div class="tip"><div class="e">${t[0]}</div><div><b>${t[1]}</b><span>${t[2]}</span></div></div>`).join('')}
-function fig(id,cap){return `<div class="fig">${FIG[id]}<div class="cap">${cap}</div></div>`}
+function fig(id,cap){return figHTML(id,cap)}
 
 function beforeTab(k){
   const d=D[k], st=LS.get('chk_'+k,{}), fv=LS.get('f_'+k,{});
@@ -460,12 +475,12 @@ function sv(k,id,v){const f=LS.get('f_'+k,{});f[id]=v;LS.set('f_'+k,f)}
 function hm(m){m=((m%1440)+1440)%1440;const h=Math.floor(m/60),mm=m%60;return `${h<12?'오전':'오후'} ${h%12||12}시${mm?' '+mm+'분':''}`}
 function toMin(v){if(!v)return null;const[a,b]=v.split(':').map(Number);return a*60+b}
 function bar(t,s,e,label){
-  const start=t-30,span=Math.max(e-t+90,240),W=600,x=m=>20+(m-start)/span*(W-40);
-  let ticks='';for(let m=Math.ceil(start/60)*60;m<=start+span;m+=60)ticks+=`<line x1="${x(m)}" y1="78" x2="${x(m)}" y2="86" stroke="#9aa3ab"/><text x="${x(m)}" y="104" text-anchor="middle" style="font:14px sans-serif;fill:#5b6670">${(((m/60)%24)+24)%24}시</text>`;
+  const start=t-30,span=Math.max(e-t+90,240),W=340,x=m=>14+(m-start)/span*(W-28);
+  let ticks='';for(let m=Math.ceil(start/60)*60;m<=start+span;m+=60)ticks+=`<line x1="${x(m)}" y1="78" x2="${x(m)}" y2="86" stroke="#9aa3ab"/><text x="${x(m)}" y="104" text-anchor="middle" style="font:12px sans-serif;fill:#5b6670">${(((m/60)%24)+24)%24}시</text>`;
   return `<svg viewBox="0 0 ${W} 112" style="width:100%;margin-top:10px">
-  <rect x="20" y="44" width="${W-40}" height="32" rx="10" fill="#eee8dd"/>
+  <rect x="14" y="44" width="${W-28}" height="32" rx="10" fill="#eee8dd"/>
   <rect x="${x(s)}" y="44" width="${x(e)-x(s)}" height="32" rx="10" fill="#2f8f5b"/>
-  <text x="${(x(s)+x(e))/2}" y="66" text-anchor="middle" style="font:700 15px sans-serif;fill:#fff">${label}</text>
+  <text x="${(x(s)+x(e))/2}" y="66" text-anchor="middle" style="font:700 13px sans-serif;fill:#fff">${label}</text>
   <circle cx="${x(t)}" cy="60" r="11" fill="#f4b740" stroke="#fff" stroke-width="3"/>
   <text x="${x(t)}" y="30" text-anchor="middle" style="font:700 15px sans-serif;fill:#1f2a33">💊 약</text>${ticks}</svg>`;
 }
