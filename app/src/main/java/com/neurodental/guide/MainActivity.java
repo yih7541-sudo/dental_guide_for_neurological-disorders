@@ -117,11 +117,12 @@ public class MainActivity extends Activity {
                     h = null;
                 }
                 if (!valid(h) || build(h) <= build(current)) return;
+                final String nh = h;
                 FileOutputStream fo = new FileOutputStream(cacheFile());
-                fo.write(h.getBytes(StandardCharsets.UTF_8));
+                fo.write(nh.getBytes(StandardCharsets.UTF_8));
                 fo.close();
                 runOnUiThread(() -> web.evaluateJavascript("(!location.hash||location.hash==='#')", v -> {
-                    if ("true".equals(v)) { current = h; show(h); }
+                    if ("true".equals(v)) { current = nh; show(nh); }
                 }));
             } catch (Exception ignored) { }
         }).start();
