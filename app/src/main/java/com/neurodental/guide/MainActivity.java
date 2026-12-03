@@ -41,7 +41,17 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setTextZoom(100);
         web.setWebViewClient(new WebViewClient());
-        setContentView(web);
+        web.setBackgroundColor(Color.parseColor("#f7f4ee"));
+        android.widget.FrameLayout root = new android.widget.FrameLayout(this);
+        root.setBackgroundColor(Color.parseColor("#f7f4ee"));
+        root.addView(web);
+        // 상태바·내비게이션바에 화면이 가려지지 않게 여백 주기 (Android 15 이상 대응)
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            v.setPadding(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
+                         insets.getSystemWindowInsetRight(), insets.getSystemWindowInsetBottom());
+            return insets.consumeSystemWindowInsets();
+        });
+        setContentView(root);
 
         current = readCached();
         if (current == null) current = readAsset();
