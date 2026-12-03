@@ -1,5 +1,7 @@
 # 치과 가기 전에
 
+© 2026 유일한. All rights reserved. 무단 복제·배포 및 앱 마켓 등록을 금지합니다. 자세한 내용은 [LICENSE](LICENSE)를 참고하세요.
+
 신경계 질환(뇌전증·뇌졸중·파킨슨병·뇌성마비) 환자와 보호자를 위한 치과 교육 앱.
 
 - 앱 화면: `app/src/main/assets/index.html`
