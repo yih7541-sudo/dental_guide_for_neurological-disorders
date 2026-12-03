@@ -22,8 +22,11 @@ import java.nio.charset.StandardCharsets;
  * 항상 같은 주소(BASE)로 열어서 체크한 기록이 유지돼요.
  */
 public class MainActivity extends Activity {
-    private static final String REMOTE =
-        "https://raw.githubusercontent.com/yih7541-sudo/dental_guide_for_neurological-disorders/main/app/src/main/assets/index.html";
+    // GitHub API(바로 최신본) → 안 되면 raw 주소(최대 5분 늦을 수 있음)
+    private static final String[] REMOTES = {
+        "https://api.github.com/repos/yih7541-sudo/dental_guide_for_neurological-disorders/contents/app/src/main/assets/index.html?ref=main",
+        "https://raw.githubusercontent.com/yih7541-sudo/dental_guide_for_neurological-disorders/main/app/src/main/assets/index.html"
+    };
     private static final String BASE = "https://neuro-dental.app/";
     private static final String MARK = "app-content-v1";
 
@@ -53,8 +56,8 @@ public class MainActivity extends Activity {
         });
         setContentView(root);
 
-        current = readCached();
-        if (current == null) current = readAsset();
+        String cached = readCached(), asset = readAsset();
+        current = (cached != null && build(cached) >= build(asset)) ? cached : asset;
         show(current);
         checkUpdate();
     }
@@ -79,6 +82,13 @@ public class MainActivity extends Activity {
         catch (Exception e) { return "<h1>내용을 불러오지 못했어요</h1>"; }
     }
 
+    /** 내용 파일의 build 번호. 더 큰 번호만 새 버전으로 인정해요 (옛날 파일로 되돌아가지 않게). */
+    private static int build(String h) {
+        if (h == null) return -1;
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("app-content-v1 build:(\\d+)").matcher(h);
+        return m.find() ? Integer.parseInt(m.group(1)) : 0;
+    }
+
     private static boolean valid(String h) {
         return h != null && h.length() > 10000 && h.contains(MARK) && h.contains("androidBack");
     }
@@ -94,13 +104,19 @@ public class MainActivity extends Activity {
     private void checkUpdate() {
         new Thread(() -> {
             try {
-                HttpURLConnection c = (HttpURLConnection) new URL(REMOTE + "?t=" + System.currentTimeMillis()).openConnection();
-                c.setConnectTimeout(8000);
-                c.setReadTimeout(15000);
-                c.setUseCaches(false);
-                if (c.getResponseCode() != 200) return;
-                String h = readAll(c.getInputStream());
-                if (!valid(h) || h.equals(current)) return;
+                String h = null;
+                for (String r : REMOTES) {
+                    try {
+                        HttpURLConnection c = (HttpURLConnection) new URL(r + (r.contains("?") ? "&" : "?") + "t=" + System.currentTimeMillis()).openConnection();
+                        c.setConnectTimeout(8000);
+                        c.setReadTimeout(15000);
+                        c.setUseCaches(false);
+                        c.setRequestProperty("Accept", "application/vnd.github.raw");
+                        if (c.getResponseCode() == 200) { h = readAll(c.getInputStream()); if (valid(h)) break; }
+                    } catch (Exception ignored) { }
+                    h = null;
+                }
+                if (!valid(h) || build(h) <= build(current)) return;
                 FileOutputStream fo = new FileOutputStream(cacheFile());
                 fo.write(h.getBytes(StandardCharsets.UTF_8));
                 fo.close();
